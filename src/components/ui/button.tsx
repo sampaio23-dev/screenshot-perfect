@@ -9,6 +9,9 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        racing: "bg-primary text-primary-foreground hover:bg-primary/85 rounded-full font-semibold",
+        telemetry:
+          "border border-current/25 bg-transparent text-current hover:bg-current/5 rounded-full",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
