@@ -14,5 +14,5 @@ describe("classroom navigation", () => {
   it("moves down one section", () => expect(adjacentSection(0, 1)).toBe(1));
   it("moves up one section", () => expect(adjacentSection(2, -1)).toBe(1));
   it("stays at the beginning", () => expect(adjacentSection(0, -1)).toBe(0));
-  it("stays at the end", () => expect(adjacentSection(3, 1)).toBe(3));
+  it("stays at the end", () => expect(adjacentSection(4, 1)).toBe(4));
 });

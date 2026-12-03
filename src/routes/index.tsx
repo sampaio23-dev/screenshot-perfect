@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowUp,
   ArrowUpRight,
+  Plus,
   Activity,
   Box,
   Eye,
@@ -25,7 +26,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { adjacentSection, pillars, sections } from "@/components/presentation/content";
+import { adjacentSection, briefing, pillars, sections } from "@/components/presentation/content";
 import {
   SimulatorVisual,
   StartLights,
@@ -55,7 +56,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const navLabels = ["Overview", "Applications", "Digital twin", "The next lap"];
+const navLabels = ["Overview", "Applications", "Digital twin", "In depth", "The next lap"];
 const pillarIcons = [Gauge, Wind, Users, Radio];
 
 function Index() {
@@ -357,6 +358,46 @@ function Index() {
             </div>
           </div>
         </section>
+        <section id="briefing" className="carbon-section" aria-label="In-depth guide">
+          <div className="page-shell">
+            <div className="section-kicker mono">
+              <span>
+                <i className="kicker-dot" />
+                03 / IN DEPTH
+              </span>
+              <span>BEYOND THE COCKPIT</span>
+            </div>
+            <div className="section-heading reveal">
+              <h2>
+                BEYOND THE
+                <br />
+                <em>COCKPIT.</em>
+              </h2>
+              <p>
+                The full story, from what VR is to where it is heading. Open any topic to read more.
+              </p>
+            </div>
+            <div className="briefing-list reveal">
+              {briefing.map((topic) => (
+                <details key={topic.number} className="briefing-item">
+                  <summary>
+                    <span className="mono">{topic.number} /</span>
+                    <span className="briefing-head">
+                      <strong>{topic.title}</strong>
+                      <span>{topic.summary}</span>
+                    </span>
+                    <Plus className="briefing-toggle" />
+                  </summary>
+                  <div className="briefing-body">
+                    {topic.paragraphs.map((paragraph) => (
+                      <p key={paragraph}>{paragraph}</p>
+                    ))}
+                  </div>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
         <section
           id="next-lap"
           className="future-section page-shell"
@@ -365,7 +406,7 @@ function Index() {
           <div className="section-kicker mono">
             <span>
               <i className="kicker-dot" />
-              03 / THE NEXT LAP
+              04 / THE NEXT LAP
             </span>
             <span className="kicker-end">THE LIMITS. THE POSSIBILITIES.</span>
           </div>
