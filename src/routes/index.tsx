@@ -105,11 +105,29 @@ function Index() {
       activeRef.current = current;
       setActive(current);
     };
-    window.addEventListener("scroll", updateActive, { passive: true });
+    const depth = () => {
+      const h = window.innerHeight;
+      document.querySelectorAll<HTMLElement>("main > section, main > .page-shell").forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const enter = Math.min(1, Math.max(0, (h - r.top) / (h * 0.7)));
+        const exit = Math.min(1, Math.max(0, (h * 0.3 - r.bottom) / (h * 0.3)));
+        el.style.setProperty("--enter", enter.toFixed(3));
+        el.style.setProperty("--exit", exit.toFixed(3));
+      });
+      document.documentElement.style.setProperty("--scroll", String(window.scrollY));
+    };
+    const onScroll = () => {
+      updateActive();
+      requestAnimationFrame(depth);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", depth);
     updateActive();
+    depth();
     return () => {
       revealObserver.disconnect();
-      window.removeEventListener("scroll", updateActive);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", depth);
     };
   }, []);
 

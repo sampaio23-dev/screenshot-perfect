@@ -1321,3 +1321,42 @@ h1 .outline-title {
     padding-left: 0;
   }
 }
+
+/* 3D scroll depth */
+main {
+  perspective: 1400px;
+  perspective-origin: 50% 30%;
+  overflow-x: clip;
+}
+main > section,
+main > .page-shell {
+  --enter: 1;
+  --exit: 0;
+  transform-origin: 50% 0%;
+  transform: translate3d(0, calc((1 - var(--enter)) * 120px), calc((1 - var(--enter)) * -260px))
+    rotateX(calc((1 - var(--enter)) * 22deg)) scale(calc(1 - var(--exit) * 0.06));
+  opacity: calc(0.25 + var(--enter) * 0.75);
+  will-change: transform;
+}
+.hero-visual-wrap {
+  transform: perspective(1000px) rotateY(calc(min(var(--scroll, 0), 900) * -0.02deg))
+    rotateX(calc(min(var(--scroll, 0), 900) * 0.012deg))
+    translateZ(calc(min(var(--scroll, 0), 900) * -0.15px));
+  transform-style: preserve-3d;
+}
+.pillar-grid {
+  transform-style: preserve-3d;
+}
+.pillar-card {
+  transform: rotateX(calc((1 - var(--enter, 1)) * 35deg)) translateZ(calc((1 - var(--enter, 1)) * -120px));
+}
+.pillar-card:nth-child(2) { transition-delay: 40ms; }
+@media (prefers-reduced-motion: reduce) {
+  main > section,
+  main > .page-shell,
+  .hero-visual-wrap,
+  .pillar-card {
+    transform: none;
+    opacity: 1;
+  }
+}
