@@ -143,7 +143,7 @@ function Airflow({ progress }: { progress: React.MutableRefObject<number> }) {
     const pts = ref.current;
     if (!pts) return;
     const dt = Math.min(delta, 0.05);
-    const arr = pts.geometry.attributes.position!.array as Float32Array;
+    const arr = pts.geometry.attributes["position"]!.array as Float32Array;
     for (let i = 0; i < COUNT; i++) {
       let x = arr[i * 3]! - dt * 6;
       if (x < -7) x = 7;
@@ -153,7 +153,7 @@ function Airflow({ progress }: { progress: React.MutableRefObject<number> }) {
       const y = arr[i * 3 + 1]!;
       if (y < base) arr[i * 3 + 1] = y + (base - y) * 0.2;
     }
-    pts.geometry.attributes.position!.needsUpdate = true;
+    pts.geometry.attributes["position"]!.needsUpdate = true;
     // brightest during the side-view act (40-60%)
     const mat = pts.material as THREE.PointsMaterial;
     const p = progress.current;
