@@ -33,6 +33,7 @@ import {
   Telemetry,
   TrackComparison,
 } from "@/components/presentation/visuals";
+import { Scene3D } from "@/components/presentation/scene3d";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -187,6 +188,7 @@ function Index() {
           jump(adjacentSection(activeRef.current, touch.clientX < start.x ? 1 : -1));
       }}
     >
+      <Scene3D />
       <StartLights />
       <header className="site-header">
         <div className="page-shell header-inner">

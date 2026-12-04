@@ -1360,3 +1360,37 @@ main > .page-shell {
     opacity: 1;
   }
 }
+
+/* 3D background + dark glass theme */
+:root {
+  --background: oklch(0.14 0.01 240 / 0.62);
+  --foreground: oklch(0.97 0 0);
+  --card: oklch(0.2 0.01 240 / 0.6);
+  --secondary: oklch(0.25 0.01 240 / 0.6);
+  --muted-foreground: oklch(0.75 0.01 240);
+  --border: oklch(1 0 0 / 0.14);
+  --carbon: oklch(0.12 0.01 240 / 0.55);
+  --primary-foreground: oklch(0.15 0 0);
+}
+html,
+body {
+  background: #05070b;
+  overflow-x: clip;
+}
+.scene-bg {
+  width: 100vw;
+  height: 100dvh;
+}
+.scene-bg canvas {
+  display: block;
+}
+.site-header,
+main > section:not(.carbon-section),
+.carbon-section,
+.footer-panel {
+  backdrop-filter: blur(14px);
+}
+main > section:not(.carbon-section) {
+  background: oklch(0.12 0.01 240 / 0.5);
+  border-radius: var(--radius);
+}
